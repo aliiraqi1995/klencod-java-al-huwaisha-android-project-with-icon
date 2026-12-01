@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.AlHuwaisha" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#b86b28</item>
+        <item name="colorPrimaryDark">#1e0f07</item>
+        <item name="android:windowBackground">#1e0f07</item>
+        <item name="android:statusBarColor">#1e0f07</item>
+        <item name="android:navigationBarColor">#1e0f07</item>
+    </style>
+</resources>

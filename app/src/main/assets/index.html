@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لعبة الهويشا — Al-Huwaisha</title>
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="الهويشا" />
+  <meta name="application-name" content="الهويشا" />
+  <meta name="theme-color" content="#33190c" />
+  <meta name="format-detection" content="telephone=no" />
+
+    <style>
+
+    *, *::before, *::after { box-sizing: border-box; }
+    .min-h-screen { min-height: 100vh; }
+    .h-\[2px\] { height: 2px; }
+    .w-full { width: 100%; }
+    .w-16 { width: 4rem; }
+    .w-4 { width: 1rem; }
+    .h-16 { height: 4rem; }
+    .h-4 { height: 1rem; }
+    .h-3 { height: 0.75rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-items-center { justify-items: center; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .my-0\.5 { margin-top: 0.125rem; margin-bottom: 0.125rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pr-5 { padding-right: 1.25rem; }
+    .text-center { text-align: center; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-\[\#ffd479\] { border-color: #ffd479; }
+    .border-\[\#ffd479\]\/30 { border-color: rgba(255, 212, 121, 0.3); }
+    .border-\[\#ffd479\]\/35 { border-color: rgba(255, 212, 121, 0.35); }
+    .border-\[\#ffd479\]\/40 { border-color: rgba(255, 212, 121, 0.4); }
+    .border-\[\#ffd479\]\/55 { border-color: rgba(255, 212, 121, 0.55); }
+    .border-\[\#ffd479\]\/60 { border-color: rgba(255, 212, 121, 0.6); }
+    .border-\[\#ffd479\]\/65 { border-color: rgba(255, 212, 121, 0.65); }
+    .border-\[\#ffd479\]\/70 { border-color: rgba(255, 212, 121, 0.7); }
+    .border-\[\#e5b27b\]\/25 { border-color: rgba(229, 178, 123, 0.25); }
+    .border-\[\#e5b27b\]\/35 { border-color: rgba(229, 178, 123, 0.35); }
+    .border-\[\#e5b27b\]\/40 { border-color: rgba(229, 178, 123, 0.4); }
+    .border-\[\#e5b27b\]\/50 { border-color: rgba(229, 178, 123, 0.5); }
+    .border-\[\#52b788\] { border-color: #52b788; }
+    .border-\[\#52b788\]\/60 { border-color: rgba(82, 183, 136, 0.6); }
+    .border-\[\#ff4d6d\] { border-color: #ff4d6d; }
+    .border-\[\#ff4d6d\]\/35 { border-color: rgba(255, 77, 109, 0.35); }
+    .border-\[\#ff4d6d\]\/60 { border-color: rgba(255, 77, 109, 0.6); }
+    .bg-\[\#241206\] { background-color: #241206; }
+    .bg-\[\#302c2a\] { background-color: #302c2a; }
+    .bg-\[\#1c1917\] { background-color: #1c1917; }
+    .bg-\[\#361c0e\] { background-color: #361c0e; }
+    .bg-\[\#290e14\] { background-color: #290e14; }
+    .bg-\[\#1c0c06\]\/90 { background-color: rgba(28, 12, 6, 0.9); }
+    .bg-\[\#1b0d06\]\/95 { background-color: rgba(27, 13, 6, 0.95); }
+    .bg-\[\#3d2111\] { background-color: #3d2111; }
+    .bg-\[\#422412\] { background-color: #422412; }
+    .bg-\[\#120804\] { background-color: #120804; }
+    .bg-\[\#271309\]\/90 { background-color: rgba(39, 19, 9, 0.9); }
+    .bg-\[\#140904\] { background-color: #140904; }
+    .bg-\[\#261309\]\/90 { background-color: rgba(38, 19, 9, 0.9); }
+    .bg-\[\#100804\]\/85 { background-color: rgba(16, 8, 4, 0.85); }
+    .bg-\[\#221107\]\/85 { background-color: rgba(34, 17, 7, 0.85); }
+    .bg-\[\#150904\] { background-color: #150904; }
+    .bg-\[\#b86b28\] { background-color: #b86b28; }
+    .bg-\[\#221107\]\/90 { background-color: rgba(34, 17, 7, 0.9); }
+    .bg-\[\#1b4332\] { background-color: #1b4332; }
+    .bg-\[\#590d22\] { background-color: #590d22; }
+    .bg-\[\#3b2312\] { background-color: #3b2312; }
+    .bg-\[\#160b05\] { background-color: #160b05; }
+    .bg-gradient-to-r { background-image: linear-gradient(to right, #d9822b, #b55d19); }
+    .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-from, #5d371d), var(--tw-to, #2c170b)); }
+    #settingsModal > div, #howToPlayModal > div { --tw-from: #5d371d; --tw-to: #2c170b; }
+    #resultModal > div { --tw-from: #633a1e; --tw-to: #2b160a; }
+    .from-\[\#c9772d\].to-\[\#9b5317\] { background-image: linear-gradient(to bottom, #c9772d, #9b5317); }
+    .from-transparent.via-\[\#e5b27b\]\/35.to-transparent { background-image: linear-gradient(to right, transparent, rgba(229, 178, 123, 0.35), transparent); }
+    .text-white { color: #ffffff; }
+    .text-\[\#ffd479\] { color: #ffd479; }
+    .text-\[\#e6c49a\] { color: #e6c49a; }
+    .text-\[\#ffebd0\] { color: #ffebd0; }
+    .text-\[\#ffb3c1\] { color: #ffb3c1; }
+    .text-\[\#f5dcc0\] { color: #f5dcc0; }
+    .text-\[\#ffe6c4\] { color: #ffe6c4; }
+    .text-\[\#ffe8b8\] { color: #ffe8b8; }
+    .text-\[\#ffebc2\] { color: #ffebc2; }
+    .text-\[\#80ed99\] { color: #80ed99; }
+    .text-\[\#ff8fa3\] { color: #ff8fa3; }
+    .text-\[\#f7d8b0\] { color: #f7d8b0; }
+    .text-\[\#ffe3a3\] { color: #ffe3a3; }
+    .text-\[\#e6ba88\] { color: #e6ba88; }
+    .text-\[\#cfa272\]\/80 { color: rgba(207, 162, 114, 0.8); }
+    .text-\[\#e5b27b\] { color: #e5b27b; }
+    .text-\[\#f7dec0\] { color: #f7dec0; }
+    .text-\[\#95d5b2\] { color: #95d5b2; }
+    .text-\[\#e9c89f\] { color: #e9c89f; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:bg-\[\#492613\]:hover { background-color: #492613; }
+    .hover\:bg-\[\#3b121b\]:hover { background-color: #3b121b; }
+    .hover\:bg-\[\#522d18\]:hover { background-color: #522d18; }
+    .hover\:brightness-110:hover { filter: brightness(1.1); }
+    .active\:translate-y-0\.5:active { transform: translateY(0.125rem); }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.35); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.55); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.75); }
+    .shadow-inner { box-shadow: inset 0 2px 4px rgba(0,0,0,0.6); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); }
+    .-rotate-12 { transform: rotate(-12deg) translateX(0.5rem); }
+    .rotate-12 { transform: rotate(12deg) translateX(-0.5rem); }
+    .list-disc { list-style-type: disc; }
+    @media (min-width: 640px) {
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:gap-6 { gap: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:gap-8 { gap: 2rem; }
+    }
+
+    
+    :root {
+      --soil-void: #190c05;
+      --soil-dark: #33190c;
+      --soil-mid: #633a1e;
+      --terracotta: #a66638;
+      --ochre-rim: #e5b27b;
+      --gold-highlight: #ffd479;
+      --cream-text: #fff5e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Cairo', system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      color: var(--cream-text);
+      background-color: #1e0f07;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(217, 159, 98, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(128, 74, 34, 0.35) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 20% 30%, rgba(255, 224, 180, 0.03) 0px, rgba(255, 224, 180, 0.03) 2px, transparent 2px, transparent 10px),
+        linear-gradient(155deg, #4e2d17 0%, #341c0d 55%, #1c0d05 100%);
+    }
+
+    /* Warm earthy board container */
+    .earth-board {
+      position: relative;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at center, rgba(166, 108, 60, 0.26) 0%, rgba(54, 29, 14, 0.78) 72%, rgba(22, 11, 5, 0.96) 100%),
+        repeating-linear-gradient(26deg, rgba(255, 226, 188, 0.025) 0px, rgba(255, 226, 188, 0.025) 3px, transparent 3px, transparent 12px),
+        linear-gradient(145deg, #7c4c2a 0%, #563219 48%, #3a200e 100%);
+      border: 3px solid rgba(229, 178, 123, 0.5);
+      box-shadow:
+        inset 0 4px 18px rgba(255, 220, 175, 0.14),
+        inset 0 -10px 24px rgba(14, 6, 2, 0.8),
+        0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Enlarged circular pit with clear horizontal spacing between pits */
+    .huwaisha-pit {
+      position: relative;
+      width: clamp(68px, 15vw, 130px);
+      height: clamp(68px, 15vw, 130px);
+      flex: 0 0 auto;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 36% 30%, #a57044 0%, #784b29 45%, #482b15 80%, #241206 100%);
+      border: 3px solid rgba(229, 178, 123, 0.55);
+      box-shadow:
+        inset 0 10px 18px rgba(10, 4, 1, 0.92),
+        inset 0 -4px 9px rgba(235, 185, 130, 0.28),
+        0 6px 14px rgba(0, 0, 0, 0.58),
+        0 0 0 2px rgba(46, 24, 10, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .huwaisha-pit::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(229, 178, 123, 0.24);
+      pointer-events: none;
+    }
+
+    .huwaisha-pit.owned-p1 {
+      border-color: #52b788;
+      box-shadow:
+        inset 0 10px 18px rgba(10, 4, 1, 0.92),
+        0 0 0 3px rgba(45, 106, 79, 0.75),
+        0 6px 16px rgba(0, 0, 0, 0.62);
+    }
+
+    .huwaisha-pit.owned-p2 {
+      border-color: #ff4d6d;
+      box-shadow:
+        inset 0 10px 18px rgba(10, 4, 1, 0.92),
+        0 0 0 3px rgba(164, 19, 60, 0.75),
+        0 6px 16px rgba(0, 0, 0, 0.62);
+    }
+
+    .huwaisha-pit.playable {
+      cursor: pointer;
+      border-color: #ffd479;
+      box-shadow:
+        inset 0 9px 17px rgba(10, 4, 1, 0.92),
+        0 0 0 2.5px rgba(255, 212, 121, 0.34),
+        0 7px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .huwaisha-pit.playable:hover,
+    .huwaisha-pit.playable:focus-visible {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #fff0b3;
+      box-shadow:
+        inset 0 9px 17px rgba(10, 4, 1, 0.92),
+        0 0 22px rgba(255, 212, 121, 0.65),
+        0 10px 22px rgba(0, 0, 0, 0.68);
+      outline: none;
+    }
+
+    .huwaisha-pit.active-step {
+      border-color: #fff5ba;
+      box-shadow:
+        inset 0 9px 18px rgba(10, 4, 1, 0.95),
+        0 0 26px rgba(255, 224, 130, 0.92);
+      transform: scale(1.05);
+    }
+
+    .huwaisha-pit.last-landed {
+      border-color: #ff9f43;
+      box-shadow:
+        inset 0 9px 18px rgba(10, 4, 1, 0.95),
+        0 0 20px rgba(255, 159, 67, 0.78);
+    }
+
+    /* Dark charcoal pellets with distinct rim & natural scatter */
+    .dung-stone {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(13px, 2.2vw, 18.5px);
+      height: clamp(10px, 1.7vw, 14px);
+      border-radius: 54% 46% 48% 52% / 52% 48% 52% 48%;
+      background: radial-gradient(circle at 30% 28%, #635e59 0%, #302c2a 42%, #181615 78%, #090807 100%);
+      border: 1px solid rgba(255, 232, 198, 0.42);
+      box-shadow:
+        inset -1.5px -1.5px 2.5px rgba(0, 0, 0, 0.92),
+        0 2px 3.5px rgba(0, 0, 0, 0.88);
+      pointer-events: none;
+      animation: pelletScatterIn 0.16s ease-out forwards;
+    }
+
+    @keyframes pelletScatterIn {
+      0% {
+        opacity: 0.4;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .ownership-tag {
+      position: absolute;
+      top: -8px;
+      z-index: 5;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 0.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+    }
+
+    .ownership-tag.p1 {
+      background: #1b4332;
+      color: #95d5b2;
+      border: 1px solid #52b788;
+    }
+
+    .ownership-tag.p2 {
+      background: #590d22;
+      color: #ffb3c1;
+      border: 1px solid #ff4d6d;
+    }
+
+    .pit-counter {
+      min-width: 2.25rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fff7e3;
+      background: rgba(17, 8, 3, 0.95);
+      border: 1.5px solid rgba(255, 212, 121, 0.65);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+
+    .pit-slot.is-active .pit-counter {
+      transform: scale(1.1);
+      background: #582e12;
+      border-color: #fff2b2;
+    }
+
+    .pill-toggle {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #d7aa78;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-toggle.active {
+      background: #b86b28;
+      color: #ffffff;
+    }
+
+    .menu-btn {
+      cursor: pointer;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+      transition: transform 0.14s ease, filter 0.16s ease, background-color 0.16s ease;
+    }
+
+    .menu-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Android / App Shell behavior */
+    html, body {
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .app-install-bar {
+      display: none;
+    }
+
+    .app-install-bar.visible {
+      display: flex;
+    }
+
+    @media (display-mode: standalone) {
+      .app-install-bar {
+        display: none !important;
+      }
+    }
+
+  </style>
+</head>
+<body class="p-2.5 sm:p-4 flex flex-col justify-between min-h-screen">
+
+
+  <div id="appInstallBanner" class="app-install-bar max-w-md mx-auto w-full mb-2.5 rounded-2xl bg-[#271309]/95 border border-[#ffd479]/55 px-3.5 py-2.5 items-center justify-between gap-2 shadow-xl">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-full bg-[#150904] border border-[#ffd479]/70 flex items-center justify-center shrink-0">
+        <span class="w-2.5 h-2 rounded-full bg-[#52504e] border border-[#ffe8c6]/40"></span>
+      </div>
+      <div class="text-right">
+        <div class="text-xs font-black text-[#ffd479]">تثبيت الهويشا كتطبيق</div>
+        <div id="installHintText" class="text-[11px] text-[#e6c49a] font-bold">إضافة إلى الشاشة الرئيسية للأندرويد</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnInstallApp" type="button" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-black text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/60">
+        تثبيت
+      </button>
+      <button id="btnDismissInstall" type="button" aria-label="إغلاق" class="cursor-pointer rounded-lg px-2 py-1 text-xs font-bold text-[#e5b27b] hover:text-white">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN MENU SCREEN -->
+  <section id="mainMenuScreen" class="my-auto w-full max-w-md mx-auto">
+    <div class="earth-board p-6 sm:p-8 flex flex-col items-center gap-5 text-center">
+      <div class="w-16 h-16 rounded-full bg-[#241206] border-2 border-[#ffd479]/70 shadow-inner flex items-center justify-center relative">
+        <span class="w-4 h-3 rounded-full bg-[#302c2a] border border-[#ffe8c6]/45 -rotate-12 translate-x-2"></span>
+        <span class="w-4 h-3 rounded-full bg-[#1c1917] border border-[#ffe8c6]/45 rotate-12 -translate-x-2"></span>
+      </div>
+
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-black text-[#ffd479] tracking-tight">الهويشا</h1>
+        <p class="text-xs sm:text-sm text-[#e6c49a] mt-1 font-bold">Al-Huwaisha • 10 حفر • 50 حبة</p>
+      </div>
+
+      <div class="w-full flex flex-col gap-2.5 mt-1">
+        <button id="menuStartBtn" type="button" class="menu-btn text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/65 shadow-lg">
+          ابدأ اللعب
+        </button>
+        <button id="menuSettingsBtn" type="button" class="menu-btn text-[#ffebd0] bg-[#361c0e] border border-[#e5b27b]/40 hover:bg-[#492613]">
+          الإعدادات
+        </button>
+        <button id="menuHowToPlayBtn" type="button" class="menu-btn text-[#ffebd0] bg-[#361c0e] border border-[#e5b27b]/40 hover:bg-[#492613]">
+          كيفية اللعب
+        </button>
+        <button id="menuDeveloperBtn" type="button" class="menu-btn text-[#ffebd0] bg-[#361c0e] border border-[#e5b27b]/40 hover:bg-[#492613]">
+          حول المطور
+        </button>
+        <button id="menuExitBtn" type="button" class="menu-btn text-[#ffb3c1] bg-[#290e14] border border-[#ff4d6d]/35 hover:bg-[#3b121b]">
+          خروج
+        </button>
+      </div>
+
+      <div id="exitNotice" class="hidden w-full rounded-2xl bg-[#1c0c06]/90 border border-[#ffd479]/35 px-3.5 py-2.5 text-xs text-[#f5dcc0]">
+        يمكنك إغلاق نافذة المتصفح أو التبويب للخروج من اللعبة.
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="hidden w-full max-w-6xl mx-auto flex-1 flex flex-col justify-between gap-2.5">
+    <!-- Top HUD -->
+    <header class="w-full rounded-2xl bg-[#1b0d06]/95 border border-[#e5b27b]/35 shadow-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnBackToMenu" type="button" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-[#ffe6c4] bg-[#3d2111] border border-[#e5b27b]/35 hover:bg-[#522d18] transition">
+          القائمة
+        </button>
+        <button id="btnRestartGame" type="button" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-b from-[#c9772d] to-[#9b5317] border border-[#ffd479]/55 hover:brightness-110 active:translate-y-0.5 transition">
+          ↻ جولة جديدة
+        </button>
+        <button id="btnOpenSettingsInGame" type="button" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-[#ffe6c4] bg-[#3d2111] border border-[#e5b27b]/35 hover:bg-[#522d18] transition">
+          ⚙️ الإعدادات
+        </button>
+        <button id="btnToggleMute" type="button" aria-label="كتم أو تشغيل الصوت" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-[#ffe6c4] bg-[#3d2111] border border-[#e5b27b]/35 hover:bg-[#522d18] transition flex items-center gap-1">
+          <span id="muteIcon">🔊</span>
+        </button>
+      </div>
+
+      <!-- Concise prompt -->
+      <div id="shortPrompt" class="rounded-full px-4 py-1 text-xs sm:text-sm font-black text-[#ffe8b8] bg-[#422412] border border-[#ffd479]/55 shadow">
+        دورك
+      </div>
+
+      <!-- Score counters -->
+      <div class="flex items-center gap-2">
+        <div class="rounded-xl px-3 py-1 bg-[#120804] border-2 border-[#ffd479] text-xs sm:text-sm font-extrabold text-[#ffebc2] flex items-center gap-1.5">
+          <span id="p1Label">أنت:</span>
+          <span id="p1CapturedDisplay" class="text-base font-black text-[#80ed99]">0</span>
+        </div>
+        <div class="rounded-xl px-3 py-1 bg-[#120804] border-2 border-[#ffd479] text-xs sm:text-sm font-extrabold text-[#ffebc2] flex items-center gap-1.5">
+          <span id="p2Label">الخصم:</span>
+          <span id="p2CapturedDisplay" class="text-base font-black text-[#ff8fa3]">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Board Area -->
+    <main class="w-full flex-1 flex flex-col justify-center gap-2.5">
+      <div class="rounded-2xl bg-[#271309]/90 border border-[#e5b27b]/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div id="modeBadgeText" class="text-xs sm:text-sm font-extrabold text-[#f7d8b0]">
+          لعب ضد الجهاز • متوسط
+        </div>
+
+        <div id="handIndicator" class="hidden rounded-full px-3.5 py-1 text-xs sm:text-sm font-black text-[#ffe3a3] bg-[#140904] border border-[#ffd479]/65 items-center gap-1.5">
+          <span>في اليد:</span>
+          <span id="handCountDisplay">0</span>
+        </div>
+      </div>
+
+      <!-- 10-Pit Earth Board: 5 top (Player 2 / AI) + 5 bottom (Player 1) -->
+      <section class="earth-board p-3 sm:p-6 flex flex-col gap-4" aria-label="لوحة الهويشا">
+        <div id="topPitsGrid" dir="rtl" class="grid grid-cols-5 gap-3.5 sm:gap-6 md:gap-8 justify-items-center items-start w-full"></div>
+
+        <div class="flex items-center gap-3 my-0.5">
+          <div class="flex-1 h-[2px] bg-gradient-to-r from-transparent via-[#e5b27b]/35 to-transparent"></div>
+          <span class="rounded-full px-3 py-0.5 text-[11px] font-bold text-[#e6ba88] bg-[#261309]/90 border border-[#e5b27b]/25">
+            مع عقارب الساعة
+          </span>
+          <div class="flex-1 h-[2px] bg-gradient-to-r from-transparent via-[#e5b27b]/35 to-transparent"></div>
+        </div>
+
+        <div id="bottomPitsGrid" dir="rtl" class="grid grid-cols-5 gap-3.5 sm:gap-6 md:gap-8 justify-items-center items-start w-full"></div>
+      </section>
+    </main>
+
+    <footer class="w-full text-center text-[11px] text-[#cfa272]/80">
+      50 حبة (25 لكل لاعب) • 10 حفر
+    </footer>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#100804]/85 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-[#5d371d] to-[#2c170b] border-2 border-[#e5b27b]/50 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#e5b27b]/25 pb-2.5">
+        <h2 class="text-lg sm:text-xl font-black text-[#ffebd0]">⚙️ الإعدادات</h2>
+        <button id="btnCloseSettings" type="button" class="cursor-pointer text-[#e5b27b] hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+
+      <!-- Mode selection: AI vs Two Players -->
+      <div class="rounded-2xl bg-[#221107]/85 border border-[#e5b27b]/25 p-3.5 flex flex-col gap-2.5">
+        <span class="text-xs sm:text-sm font-extrabold text-[#ffd479]">نوع اللعب</span>
+        <div class="inline-flex flex-wrap rounded-2xl bg-[#150904] p-1 border border-[#ffd479]/30 gap-1">
+          <button type="button" data-mode="ai" class="pill-toggle mode-btn flex-1 active">لعب ضد الجهاز</button>
+          <button type="button" data-mode="pvp" class="pill-toggle mode-btn flex-1">لاعبان على نفس الشاشة</button>
+        </div>
+      </div>
+
+      <!-- AI Difficulty levels (Easy / Medium / Hard) -->
+      <div id="aiDifficultyBox" class="rounded-2xl bg-[#221107]/85 border border-[#e5b27b]/25 p-3.5 flex flex-col gap-2.5">
+        <span class="text-xs sm:text-sm font-extrabold text-[#ffd479]">مستوى الجهاز</span>
+        <div class="inline-flex rounded-full bg-[#150904] p-1 border border-[#ffd479]/30" role="group" aria-label="مستوى الجهاز">
+          <button type="button" data-diff="easy" class="pill-toggle diff-btn flex-1">سهل</button>
+          <button type="button" data-diff="medium" class="pill-toggle diff-btn flex-1 active">متوسط</button>
+          <button type="button" data-diff="hard" class="pill-toggle diff-btn flex-1">صعب</button>
+        </div>
+      </div>
+
+      <!-- Speed & Sound -->
+      <div class="rounded-2xl bg-[#221107]/85 border border-[#e5b27b]/25 p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-[#ffd479]">السرعة</span>
+          <div class="inline-flex rounded-full bg-[#150904] p-0.5 border border-[#ffd479]/30">
+            <button type="button" data-speed="slow" class="pill-toggle speed-btn">بطيء</button>
+            <button type="button" data-speed="normal" class="pill-toggle speed-btn active">عادي</button>
+            <button type="button" data-speed="fast" class="pill-toggle speed-btn">سريع</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-[#ffd479]">الصوت</span>
+          <button id="btnSettingsSoundToggle" type="button" class="cursor-pointer rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold bg-[#b86b28] text-white border border-[#ffd479]/40">
+            مفعّل 🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Developer summary in Settings -->
+      <div class="rounded-2xl bg-[#221107]/90 border border-[#ffd479]/30 p-3.5 text-xs sm:text-sm text-[#f7dec0]">
+        <div class="font-black text-[#ffd479]">المطور: علي زيد العنبكي</div>
+        <div class="text-[#e6c49a] mt-0.5">لعبة الهويشا التراثية العراقية (Al-Huwaisha).</div>
+      </div>
+
+      <button id="btnSettingsSave" type="button" class="cursor-pointer w-full py-2.5 rounded-2xl font-black text-sm sm:text-base text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/55 hover:brightness-110 transition">
+        حفظ وتطبيق
+      </button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="howToPlayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#100804]/85 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-[#5d371d] to-[#2c170b] border-2 border-[#e5b27b]/50 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#e5b27b]/25 pb-2.5">
+        <h2 class="text-lg sm:text-xl font-black text-[#ffebd0]">📜 كيفية اللعب</h2>
+        <button id="btnCloseHowToPlay" type="button" class="cursor-pointer text-[#e5b27b] hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+
+      <ul class="space-y-2 text-xs sm:text-sm leading-relaxed text-[#f5dcc0] list-disc pr-5">
+        <li><strong class="text-[#ffd479]">الحفر والحبات:</strong> 10 حفر (5 لكل لاعب)، في كل حفرة 5 حبات منذ البداية (25 لكل لاعب، 50 حبة إجمالاً).</li>
+        <li><strong class="text-[#ffd479]">التوزيع:</strong> يلتقط اللاعب حبات حفرة متاحة ويوزع حبة واحدة في كل حفرة مع عقارب الساعة. إذا وقعت آخر حبة في حفرة غير فارغة (ولم تصبح 5) يلتقط منها ويكمل؛ وإذا وقعت في حفرة فارغة ينتهي الدور.</li>
+        <li><strong class="text-[#ffd479]">قاعدة الـ 5 حبات والملكية:</strong> إذا صارت الحفرة 5 حبات بآخر حبة في التوزيع، يملكها اللاعب ويأخذ حباتها الـ 5؛ وإذا مات/انتهى اللاعب في حفرة بها 4 حبات لتصبح 5، تصبح الحفرة ملكاً له أيضاً.</li>
+        <li><strong class="text-[#ffd479]">حفرة الخصم المملوكة:</strong> يحق للخصم التوزيع/الرمي فيها وإذا مات فيها ينتهي دوره، ولا يحق له الشيل أو اللعب منها إلا إذا استرجعها (4 حبات وموت لتصبح 5).</li>
+        <li><strong class="text-[#ffd479]">الفوز:</strong> عند نفاد الحبات أو الحركات، يفوز صاحب أكبر عدد من الحبات.</li>
+      </ul>
+
+      <button id="btnHowToPlayOk" type="button" class="cursor-pointer w-full py-2.5 rounded-2xl font-black text-sm sm:text-base text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/55 hover:brightness-110 transition">
+        فهمت
+      </button>
+    </div>
+  </div>
+
+  <!-- ABOUT DEVELOPER MODAL -->
+  <div id="developerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#100804]/85 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-[#5d371d] to-[#2c170b] border-2 border-[#e5b27b]/50 shadow-2xl flex flex-col gap-4 text-center">
+      <div class="flex items-center justify-between border-b border-[#e5b27b]/25 pb-2.5">
+        <h2 class="text-lg sm:text-xl font-black text-[#ffebd0]">👤 حول المطور</h2>
+        <button id="btnCloseDeveloper" type="button" class="cursor-pointer text-[#e5b27b] hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-[#221107]/90 border border-[#ffd479]/35 p-4 flex flex-col gap-2 text-xs sm:text-sm text-[#f7dec0]">
+        <div class="text-base font-black text-[#ffd479]">علي زيد العنبكي</div>
+        <p class="leading-relaxed text-[#e9c89f]">
+          إعداد وتطوير لعبة الهويشا التراثية العراقية بنسخة رقمية تحافظ على روح اللعبة وطابعها الترابي.
+        </p>
+      </div>
+
+      <button id="btnDeveloperOk" type="button" class="cursor-pointer w-full py-2.5 rounded-2xl font-black text-sm sm:text-base text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/55 hover:brightness-110 transition">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- VICTORY / GAME OVER MODAL -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#100804]/85 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl p-6 bg-gradient-to-b from-[#633a1e] to-[#2b160a] border-2 border-[#ffd479]/60 shadow-2xl text-center flex flex-col gap-4">
+      <div id="resultBadge" class="mx-auto rounded-full px-4 py-1 text-xs font-black bg-[#1b4332] text-[#95d5b2] border border-[#52b788]">
+        انتهت الجولة
+      </div>
+      <h2 id="resultTitle" class="text-2xl font-black text-[#ffd479]">انتهت الجولة</h2>
+      <p id="resultMessage" class="text-sm leading-relaxed text-[#f7dec0]"></p>
+      <div class="flex items-center justify-center gap-3 text-xs sm:text-sm font-extrabold">
+        <span class="rounded-xl px-3 py-2 bg-[#160b05] border border-[#52b788]/60 text-[#80ed99]">
+          <span id="modalP1Label">أنت</span>: <span id="modalP1Score">0</span>
+        </span>
+        <span class="rounded-xl px-3 py-2 bg-[#160b05] border border-[#ff4d6d]/60 text-[#ff8fa3]">
+          <span id="modalP2Label">الخصم</span>: <span id="modalP2Score">0</span>
+        </span>
+      </div>
+      <div class="flex gap-2.5">
+        <button id="btnPlayAgainModal" type="button" class="cursor-pointer flex-1 py-3 rounded-2xl font-black text-sm sm:text-base text-white bg-gradient-to-r from-[#d9822b] to-[#b55d19] border border-[#ffd479]/65 hover:brightness-110 transition shadow-lg">
+          جولة جديدة
+        </button>
+        <button id="btnMenuFromResultModal" type="button" class="cursor-pointer px-4 py-3 rounded-2xl font-black text-sm sm:text-base text-[#ffebd0] bg-[#361c0e] border border-[#e5b27b]/40 hover:bg-[#492613] transition">
+          القائمة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Synthesizes earthy/stone sound effects via the Web Audio API.
+     */
+    class EarthSoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (_) {}
+      }
+
+      playDrop(pitchFactor = 1) {
+        if (this.muted) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(255 * pitchFactor, now);
+          osc.frequency.exponentialRampToValueAtTime(88, now + 0.065);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch (_) {}
+      }
+
+      playPick() {
+        if (this.muted) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.09);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.17, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (_) {}
+      }
+
+      playCapture() {
+        if (this.muted) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+
+          const notes = [392, 493.88, 587.33];
+          notes.forEach((freq, i) => {
+            const now = this.ctx.currentTime + i * 0.075;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          });
+        } catch (_) {}
+      }
+
+      playDead() {
+        if (this.muted) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+
+          const notes = [230, 170];
+          notes.forEach((freq, i) => {
+            const now = this.ctx.currentTime + i * 0.085;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          });
+        } catch (_) {}
+      }
+
+      playWin() {
+        if (this.muted) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+
+          const notes = [330, 415.3, 493.88, 659.25];
+          notes.forEach((freq, i) => {
+            const now = this.ctx.currentTime + i * 0.095;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.22, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          });
+        } catch (_) {}
+      }
+    }
+
+    /**
+     * Game constants:
+     * - 10 pits total: 0..4 bottom (Player 1), 5..9 top (Player 2 / AI)
+     * - 5 pellets per pit initially (25 per side, 50 total)
+     * - Clockwise movement: 0 -> 1 -> ... -> 9 -> 0
+     */
+    const TOTAL_PITS = 10;
+    const SIDE_SIZE = 5;
+    const INITIAL_PER_PIT = 5;
+    const FIVE_TARGET = 5;
+
+    const SPEED_MS = {
+      slow: 720,
+      normal: 450,
+      fast: 220
+    };
+
+    const DIFF_LABELS = {
+      easy: "سهل",
+      medium: "متوسط",
+      hard: "صعب"
+    };
+
+    /**
+     * Deterministic golden-angle spread so pellets inside each pit are loosely
+     * scattered and visually distinct without clumping into a single blob.
+     */
+    function getPelletScatterOffset(index, totalCount) {
+      if (totalCount === 1) {
+        return { dx: 0, dy: 0, rot: -6 };
+      }
+      const goldenAngle = index * 2.39996323;
+      const normRadius = Math.sqrt((index + 0.5) / Math.max(totalCount, 2));
+      const maxSpread = totalCount <= 5 ? 16 : 21;
+      const radius = normRadius * maxSpread;
+      const dx = Math.round(Math.cos(goldenAngle) * radius);
+      const dy = Math.round(Math.sin(goldenAngle) * radius);
+      const rot = ((index * 29) % 44) - 22;
+      return { dx, dy, rot };
+    }
+
+    const soundFX = new EarthSoundFX();
+
+    const state = {
+      pits: Array(TOTAL_PITS).fill(INITIAL_PER_PIT),
+      owners: Array(TOTAL_PITS).fill(null), // null | 'p1' | 'p2'
+      p1Captured: 0,
+      p2Captured: 0,
+      turn: "p1", // 'p1' | 'p2'
+      mode: "ai", // 'ai' | 'pvp'
+      difficulty: "medium", // 'easy' | 'medium' | 'hard'
+      speed: "normal", // 'slow' | 'normal' | 'fast'
+      busy: false,
+      inHand: 0,
+      activePit: null,
+      lastLandedPit: null,
+      finished: false
+    };
+
+    const mainMenuScreenEl = document.getElementById("mainMenuScreen");
+    const gameScreenEl = document.getElementById("gameScreen");
+    const topPitsGridEl = document.getElementById("topPitsGrid");
+    const bottomPitsGridEl = document.getElementById("bottomPitsGrid");
+    const shortPromptEl = document.getElementById("shortPrompt");
+    const p1LabelEl = document.getElementById("p1Label");
+    const p2LabelEl = document.getElementById("p2Label");
+    const p1CapturedDisplayEl = document.getElementById("p1CapturedDisplay");
+    const p2CapturedDisplayEl = document.getElementById("p2CapturedDisplay");
+    const handIndicatorEl = document.getElementById("handIndicator");
+    const handCountDisplayEl = document.getElementById("handCountDisplay");
+    const modeBadgeTextEl = document.getElementById("modeBadgeText");
+    const muteIconEl = document.getElementById("muteIcon");
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const stepMs = () => SPEED_MS[state.speed] || SPEED_MS.normal;
+
+    function isBottomPit(idx) {
+      return idx >= 0 && idx < SIDE_SIZE;
+    }
+
+    function nextClockwise(idx) {
+      return (idx + 1) % TOTAL_PITS;
+    }
+
+    function getEligibleStartPits(actor, pitsArr = state.pits, ownersArr = state.owners) {
+      const rival = actor === "p1" ? "p2" : "p1";
+      const list = [];
+      for (let i = 0; i < TOTAL_PITS; i++) {
+        if (pitsArr[i] <= 0) continue;
+        if (ownersArr[i] === rival) continue;
+        const ownSide = actor === "p1" ? isBottomPit(i) : !isBottomPit(i);
+        if (ownersArr[i] === actor || ownSide) {
+          list.push(i);
+        }
+      }
+      return list;
+    }
+
+    function countSidePellets(actor, pitsArr = state.pits) {
+      let total = 0;
+      for (let i = 0; i < TOTAL_PITS; i++) {
+        const onSide = actor === "p1" ? isBottomPit(i) : !isBottomPit(i);
+        if (onSide) total += pitsArr[i];
+      }
+      return total;
+    }
+
+    function getWinnerByMostPellets() {
+      const p1Side = countSidePellets("p1");
+      const p2Side = countSidePellets("p2");
+      const p1Total = state.p1Captured + p1Side;
+      const p2Total = state.p2Captured + p2Side;
+
+      if (p1Total > p2Total) return "p1";
+      if (p2Total > p1Total) return "p2";
+      if (state.p1Captured > state.p2Captured) return "p1";
+      if (state.p2Captured > state.p1Captured) return "p2";
+      return "draw";
+    }
+
+    function finishMatch() {
+      if (state.finished) return;
+      state.finished = true;
+      state.busy = false;
+      state.inHand = 0;
+      state.activePit = null;
+
+      const winner = getWinnerByMostPellets();
+      const p1Name = state.mode === "ai" ? "أنت" : "اللاعب 1";
+      const p2Name = state.mode === "ai" ? "الخصم" : "اللاعب 2";
+
+      document.getElementById("modalP1Label").textContent = p1Name;
+      document.getElementById("modalP2Label").textContent = p2Name;
+      document.getElementById("modalP1Score").textContent = state.p1Captured;
+      document.getElementById("modalP2Score").textContent = state.p2Captured;
+
+      const badgeEl = document.getElementById("resultBadge");
+      const titleEl = document.getElementById("resultTitle");
+      const msgEl = document.getElementById("resultMessage");
+
+      if (winner === "p1") {
+        shortPromptEl.textContent = state.mode === "ai" ? "فزت" : "فاز اللاعب 1";
+        badgeEl.textContent = "فوز";
+        badgeEl.className = "mx-auto rounded-full px-4 py-1 text-xs font-black bg-[#1b4332] text-[#95d5b2] border border-[#52b788]";
+        titleEl.textContent = state.mode === "ai" ? "فزت بالجولة" : "فاز اللاعب 1";
+        msgEl.textContent = "انتهت الحبات أو الحركات وفاز صاحب أكبر عدد من الحبات.";
+        soundFX.playWin();
+      } else if (winner === "p2") {
+        shortPromptEl.textContent = state.mode === "ai" ? "خسرت" : "فاز اللاعب 2";
+        badgeEl.textContent = state.mode === "ai" ? "خسارة" : "فوز";
+        badgeEl.className = "mx-auto rounded-full px-4 py-1 text-xs font-black bg-[#590d22] text-[#ffb3c1] border border-[#ff4d6d]";
+        titleEl.textContent = state.mode === "ai" ? "خسرت الجولة" : "فاز اللاعب 2";
+        msgEl.textContent = "انتهت الحبات أو الحركات وفاز صاحب أكبر عدد من الحبات.";
+        soundFX.playDead();
+      } else {
+        shortPromptEl.textContent = "تعادل";
+        badgeEl.textContent = "تعادل";
+        badgeEl.className = "mx-auto rounded-full px-4 py-1 text-xs font-black bg-[#3b2312] text-[#ffd479] border border-[#ffd479]";
+        titleEl.textContent = "تعادل";
+        msgEl.textContent = "تساوت الحبات عند انتهاء الجولة.";
+        soundFX.playDrop(1);
+      }
+
+      renderBoard();
+
+      const modal = document.getElementById("resultModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function checkEndCondition(nextActor) {
+      if (state.finished) return false;
+
+      const p1Pellets = countSidePellets("p1");
+      const p2Pellets = countSidePellets("p2");
+      const p1Moves = getEligibleStartPits("p1");
+      const p2Moves = getEligibleStartPits("p2");
+
+      if (
+        p1Pellets === 0 ||
+        p2Pellets === 0 ||
+        (nextActor === "p1" && p1Moves.length === 0) ||
+        (nextActor === "p2" && p2Moves.length === 0)
+      ) {
+        finishMatch();
+        return true;
+      }
+
+      return false;
+    }
+
+    function updateLabels() {
+      if (state.mode === "ai") {
+        p1LabelEl.textContent = "أنت:";
+        p2LabelEl.textContent = "الخصم:";
+        modeBadgeTextEl.textContent = `لعب ضد الجهاز • ${DIFF_LABELS[state.difficulty]}`;
+      } else {
+        p1LabelEl.textContent = "اللاعب 1:";
+        p2LabelEl.textContent = "اللاعب 2:";
+        modeBadgeTextEl.textContent = "لاعبان على نفس الشاشة";
+      }
+    }
+
+    function renderBoard() {
+      updateLabels();
+      topPitsGridEl.innerHTML = "";
+      bottomPitsGridEl.innerHTML = "";
+
+      p1CapturedDisplayEl.textContent = state.p1Captured;
+      p2CapturedDisplayEl.textContent = state.p2Captured;
+
+      const humanCanPick =
+        !state.busy &&
+        !state.finished &&
+        (state.mode === "pvp" || state.turn === "p1");
+
+      if (!state.finished) {
+        if (state.busy) {
+          shortPromptEl.textContent = "وزّع";
+        } else if (state.mode === "ai") {
+          shortPromptEl.textContent = state.turn === "p1" ? "دورك" : "دور الخصم";
+        } else {
+          shortPromptEl.textContent = state.turn === "p1" ? "دور اللاعب 1" : "دور اللاعب 2";
+        }
+      }
+
+      if (state.inHand > 0) {
+        handIndicatorEl.classList.remove("hidden");
+        handIndicatorEl.classList.add("flex");
+        handCountDisplayEl.textContent = state.inHand;
+      } else {
+        handIndicatorEl.classList.add("hidden");
+        handIndicatorEl.classList.remove("flex");
+      }
+
+      const eligibleSet = new Set(humanCanPick ? getEligibleStartPits(state.turn) : []);
+
+      const topOrder = [9, 8, 7, 6, 5];
+      const bottomOrder = [0, 1, 2, 3, 4];
+
+      const buildSlot = (idx) => {
+        const count = state.pits[idx];
+        const owner = state.owners[idx];
+        const playable = eligibleSet.has(idx);
+
+        const slot = document.createElement("div");
+        slot.className = "pit-slot flex flex-col items-center gap-1.5 relative";
+        if (state.activePit === idx) slot.classList.add("is-active");
+
+        if (owner === "p1") {
+          const tag = document.createElement("span");
+          tag.className = "ownership-tag p1";
+          tag.textContent = state.mode === "ai" ? "حفرتك" : "حفرة 1";
+          slot.appendChild(tag);
+        } else if (owner === "p2") {
+          const tag = document.createElement("span");
+          tag.className = "ownership-tag p2";
+          tag.textContent = state.mode === "ai" ? "حفرة الخصم" : "حفرة 2";
+          slot.appendChild(tag);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "huwaisha-pit";
+        btn.setAttribute("aria-label", `حفرة ${idx} وعدد حباتها ${count}`);
+
+        if (owner === "p1") btn.classList.add("owned-p1");
+        if (owner === "p2") btn.classList.add("owned-p2");
+
+        if (playable) {
+          btn.classList.add("playable");
+          btn.addEventListener("click", () => onHumanPickPit(idx));
+        } else {
+          btn.disabled = true;
+        }
+
+        if (state.activePit === idx) btn.classList.add("active-step");
+        if (state.lastLandedPit === idx) btn.classList.add("last-landed");
+
+        const visibleStones = Math.min(count, 24);
+        for (let s = 0; s < visibleStones; s++) {
+          const stone = document.createElement("span");
+          stone.className = "dung-stone";
+          const { dx, dy, rot } = getPelletScatterOffset(s, visibleStones);
+          stone.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot}deg)`;
+          btn.appendChild(stone);
+        }
+
+        const counter = document.createElement("div");
+        counter.className = "pit-counter";
+        counter.textContent = count;
+
+        slot.appendChild(btn);
+        slot.appendChild(counter);
+        return slot;
+      };
+
+      topOrder.forEach((i) => topPitsGridEl.appendChild(buildSlot(i)));
+      bottomOrder.forEach((i) => bottomPitsGridEl.appendChild(buildSlot(i)));
+    }
+
+    /**
+     * Runs clockwise relay distribution with 5-pellet capture, pit ownership,
+     * reclaim on landing/dying at 4->5, and turn termination on landing in an empty pit.
+     */
+    async function runTurn(startPit, actor) {
+      if (state.busy || state.finished) return;
+      const rival = actor === "p1" ? "p2" : "p1";
+      if (state.pits[startPit] <= 0 || state.owners[startPit] === rival) return;
+
+      state.busy = true;
+      state.lastLandedPit = null;
+
+      let cursor = startPit;
+
+      while (true) {
+        const handCount = state.pits[cursor];
+        if (handCount <= 0) break;
+
+        let hand = handCount;
+        state.pits[cursor] = 0;
+        state.inHand = hand;
+        state.activePit = cursor;
+        soundFX.playPick();
+        renderBoard();
+        await sleep(Math.max(180, Math.round(stepMs() * 0.65)));
+
+        while (hand > 0) {
+          cursor = nextClockwise(cursor);
+          state.pits[cursor] += 1;
+          hand -= 1;
+          state.inHand = hand;
+          state.activePit = cursor;
+
+          soundFX.playDrop(0.95 + (cursor % 4) * 0.04);
+          renderBoard();
+          await sleep(stepMs());
+        }
+
+        state.lastLandedPit = cursor;
+        const countAfterDrop = state.pits[cursor];
+
+        // Reached 5 pellets on the final drop -> capture 5 and claim/reclaim pit ownership
+        if (countAfterDrop === FIVE_TARGET) {
+          state.pits[cursor] = 0;
+          state.owners[cursor] = actor;
+          if (actor === "p1") state.p1Captured += FIVE_TARGET;
+          else state.p2Captured += FIVE_TARGET;
+
+          soundFX.playCapture();
+          renderBoard();
+          await sleep(480);
+          break;
+        }
+
+        // Landed in an originally empty pit (becomes 1) -> turn ends ("موت")
+        if (countAfterDrop === 1) {
+          soundFX.playDead();
+          break;
+        }
+
+        // Landed in a non-empty pit -> pick up and continue relay
+        if (state.pits[cursor] === FIVE_TARGET) {
+          state.owners[cursor] = actor;
+          soundFX.playCapture();
+        }
+      }
+
+      state.inHand = 0;
+      state.activePit = null;
+      state.busy = false;
+
+      const nextActor = actor === "p1" ? "p2" : "p1";
+      state.turn = nextActor;
+      renderBoard();
+
+      if (checkEndCondition(nextActor)) return;
+
+      if (state.mode === "ai" && nextActor === "p2") {
+        await sleep(420);
+        await runAITurn();
+      }
+    }
+
+    function onHumanPickPit(pitIdx) {
+      if (state.busy || state.finished) return;
+      if (state.mode === "ai" && state.turn !== "p1") return;
+      soundFX.unlock();
+
+      const eligible = getEligibleStartPits(state.turn);
+      if (eligible.includes(pitIdx)) {
+        runTurn(pitIdx, state.turn);
+      }
+    }
+
+    function scoreAIMove(pitsSnap, ownersSnap, startIdx) {
+      const simPits = [...pitsSnap];
+      const simOwners = [...ownersSnap];
+      let idx = startIdx;
+      let score = 0;
+      let steps = 0;
+
+      while (steps < 120) {
+        let hand = simPits[idx];
+        if (hand <= 0) break;
+        simPits[idx] = 0;
+
+        while (hand > 0) {
+          idx = nextClockwise(idx);
+          simPits[idx] += 1;
+          hand -= 1;
+        }
+        steps += 1;
+
+        if (simPits[idx] === FIVE_TARGET) {
+          simPits[idx] = 0;
+          const stoleFromP1 = simOwners[idx] === "p1";
+          simOwners[idx] = "p2";
+          score += stoleFromP1 ? 75 : 50;
+          break;
+        }
+
+        if (simPits[idx] === 1) {
+          break;
+        }
+      }
+
+      score += steps * 2;
+      return { pit: startIdx, score };
+    }
+
+    function pickAIPit() {
+      const eligible = getEligibleStartPits("p2");
+      if (eligible.length === 0) return null;
+
+      if (state.difficulty === "easy") {
+        return eligible[Math.floor(Math.random() * eligible.length)];
+      }
+
+      const ranked = eligible.map((p) => scoreAIMove(state.pits, state.owners, p));
+      ranked.sort((a, b) => b.score - a.score);
+
+      if (state.difficulty === "medium") {
+        const slice = ranked.slice(0, Math.min(2, ranked.length));
+        return slice[Math.floor(Math.random() * slice.length)].pit;
+      }
+
+      return ranked[0].pit;
+    }
+
+    async function runAITurn() {
+      if (state.finished || state.mode !== "ai" || state.turn !== "p2") return;
+      if (checkEndCondition("p2")) return;
+
+      const pit = pickAIPit();
+      if (pit === null) {
+        finishMatch();
+        return;
+      }
+
+      await runTurn(pit, "p2");
+    }
+
+    function resetMatch() {
+      const modal = document.getElementById("resultModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+      state.pits = Array(TOTAL_PITS).fill(INITIAL_PER_PIT);
+      state.owners = Array(TOTAL_PITS).fill(null);
+      state.p1Captured = 0;
+      state.p2Captured = 0;
+      state.turn = "p1";
+      state.busy = false;
+      state.inHand = 0;
+      state.activePit = null;
+      state.lastLandedPit = null;
+      state.finished = false;
+
+      renderBoard();
+    }
+
+    function showGameScreen() {
+      mainMenuScreenEl.classList.add("hidden");
+      gameScreenEl.classList.remove("hidden");
+      gameScreenEl.classList.add("flex");
+      resetMatch();
+    }
+
+    function showMainMenu() {
+      const modal = document.getElementById("resultModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("exitNotice").classList.add("hidden");
+
+      state.busy = false;
+      state.finished = false;
+      gameScreenEl.classList.add("hidden");
+      gameScreenEl.classList.remove("flex");
+      mainMenuScreenEl.classList.remove("hidden");
+    }
+
+    const settingsModalEl = document.getElementById("settingsModal");
+    const howToPlayModalEl = document.getElementById("howToPlayModal");
+    const developerModalEl = document.getElementById("developerModal");
+
+    let draftMode = state.mode;
+    let draftDiff = state.difficulty;
+    let draftSpeed = state.speed;
+
+    function syncSettingsDraftUI() {
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === draftMode);
+      });
+      document.getElementById("aiDifficultyBox").classList.toggle("hidden", draftMode !== "ai");
+
+      document.querySelectorAll(".diff-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.diff === draftDiff);
+      });
+
+      document.querySelectorAll(".speed-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.speed === draftSpeed);
+      });
+
+      const soundBtn = document.getElementById("btnSettingsSoundToggle");
+      soundBtn.textContent = soundFX.muted ? "مكتوم 🔇" : "مفعّل 🔊";
+    }
+
+    function openSettings() {
+      draftMode = state.mode;
+      draftDiff = state.difficulty;
+      draftSpeed = state.speed;
+      syncSettingsDraftUI();
+      settingsModalEl.classList.remove("hidden");
+      settingsModalEl.classList.add("flex");
+    }
+
+    function closeSettings() {
+      settingsModalEl.classList.add("hidden");
+      settingsModalEl.classList.remove("flex");
+    }
+
+    document.getElementById("menuStartBtn").addEventListener("click", () => {
+      soundFX.unlock();
+      showGameScreen();
+    });
+    document.getElementById("menuSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("menuHowToPlayBtn").addEventListener("click", () => {
+      howToPlayModalEl.classList.remove("hidden");
+      howToPlayModalEl.classList.add("flex");
+    });
+    document.getElementById("menuDeveloperBtn").addEventListener("click", () => {
+      developerModalEl.classList.remove("hidden");
+      developerModalEl.classList.add("flex");
+    });
+    document.getElementById("menuExitBtn").addEventListener("click", () => {
+      try {
+        window.close();
+      } catch (_) {}
+      document.getElementById("exitNotice").classList.remove("hidden");
+    });
+
+    document.getElementById("btnBackToMenu").addEventListener("click", showMainMenu);
+    document.getElementById("btnRestartGame").addEventListener("click", () => {
+      if (!state.busy) resetMatch();
+    });
+    document.getElementById("btnOpenSettingsInGame").addEventListener("click", openSettings);
+    document.getElementById("btnToggleMute").addEventListener("click", () => {
+      soundFX.muted = !soundFX.muted;
+      if (!soundFX.muted) soundFX.playDrop(1.1);
+      muteIconEl.textContent = soundFX.muted ? "🔇" : "🔊";
+      syncSettingsDraftUI();
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftMode = btn.dataset.mode;
+        syncSettingsDraftUI();
+      });
+    });
+
+    document.querySelectorAll(".diff-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftDiff = btn.dataset.diff;
+        syncSettingsDraftUI();
+      });
+    });
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftSpeed = btn.dataset.speed;
+        syncSettingsDraftUI();
+      });
+    });
+
+    document.getElementById("btnSettingsSoundToggle").addEventListener("click", () => {
+      soundFX.muted = !soundFX.muted;
+      if (!soundFX.muted) soundFX.playDrop(1.1);
+      muteIconEl.textContent = soundFX.muted ? "🔇" : "🔊";
+      syncSettingsDraftUI();
+    });
+
+    document.getElementById("btnSettingsSave").addEventListener("click", () => {
+      const modeChanged = draftMode !== state.mode;
+      state.mode = draftMode;
+      state.difficulty = draftDiff;
+      state.speed = draftSpeed;
+      closeSettings();
+
+      if (!gameScreenEl.classList.contains("hidden")) {
+        if (modeChanged && !state.busy) {
+          resetMatch();
+        } else {
+          renderBoard();
+        }
+      }
+    });
+
+    document.getElementById("btnCloseSettings").addEventListener("click", closeSettings);
+
+    document.getElementById("btnCloseHowToPlay").addEventListener("click", () => {
+      howToPlayModalEl.classList.add("hidden");
+      howToPlayModalEl.classList.remove("flex");
+    });
+    document.getElementById("btnHowToPlayOk").addEventListener("click", () => {
+      howToPlayModalEl.classList.add("hidden");
+      howToPlayModalEl.classList.remove("flex");
+    });
+
+    document.getElementById("btnCloseDeveloper").addEventListener("click", () => {
+      developerModalEl.classList.add("hidden");
+      developerModalEl.classList.remove("flex");
+    });
+    document.getElementById("btnDeveloperOk").addEventListener("click", () => {
+      developerModalEl.classList.add("hidden");
+      developerModalEl.classList.remove("flex");
+    });
+
+    document.getElementById("btnPlayAgainModal").addEventListener("click", resetMatch);
+    document.getElementById("btnMenuFromResultModal").addEventListener("click", showMainMenu);
+
+    renderBoard();
+
+    // Android App Shell & Standalone PWA Runtime (Offline Data URI Manifest + Service Worker)
+    (function setupAndroidAppShell() {
+      let deferredInstallPrompt = null;
+      const installBannerEl = document.getElementById("appInstallBanner");
+      const btnInstallAppEl = document.getElementById("btnInstallApp");
+      const btnDismissInstallEl = document.getElementById("btnDismissInstall");
+      const installHintTextEl = document.getElementById("installHintText");
+
+      function createAppIconDataUrl(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, "#7c4c2a");
+        grad.addColorStop(0.55, "#4a2913");
+        grad.addColorStop(1, "#1e0f07");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, size * 0.24);
+        ctx.fill();
+
+        ctx.lineWidth = Math.max(3, size * 0.04);
+        ctx.strokeStyle = "#ffd479";
+        ctx.beginPath();
+        ctx.roundRect(size * 0.05, size * 0.05, size * 0.9, size * 0.9, size * 0.21);
+        ctx.stroke();
+
+        // Central pit
+        ctx.fillStyle = "#261206";
+        ctx.beginPath();
+        ctx.arc(size * 0.5, size * 0.44, size * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = Math.max(2, size * 0.025);
+        ctx.strokeStyle = "#e5b27b";
+        ctx.stroke();
+
+        // Pellets inside pit
+        const pellets = [
+          { x: -0.09, y: -0.04, r: 0.065 },
+          { x: 0.09, y: -0.02, r: 0.06 },
+          { x: 0.0, y: 0.08, r: 0.062 }
+        ];
+        pellets.forEach((p) => {
+          ctx.fillStyle = "#24211f";
+          ctx.beginPath();
+          ctx.ellipse(size * (0.5 + p.x), size * (0.44 + p.y), size * p.r, size * (p.r * 0.76), -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 232, 198, 0.45)";
+          ctx.lineWidth = Math.max(1.5, size * 0.015);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = "#ffd479";
+        ctx.font = `900 ${Math.round(size * 0.21)}px Cairo, Tahoma, Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("هويشا", size * 0.5, size * 0.82);
+
+        return canvas.toDataURL("image/png");
+      }
+
+      try {
+        const icon192 = createAppIconDataUrl(192);
+        const icon512 = createAppIconDataUrl(512);
+
+        const appleTouchLink = document.createElement("link");
+        appleTouchLink.rel = "apple-touch-icon";
+        appleTouchLink.href = icon192;
+        document.head.appendChild(appleTouchLink);
+
+        const shortcutIconLink = document.createElement("link");
+        shortcutIconLink.rel = "icon";
+        shortcutIconLink.type = "image/png";
+        shortcutIconLink.href = icon192;
+        document.head.appendChild(shortcutIconLink);
+
+        const manifestObj = {
+          name: "لعبة الهويشا — Al-Huwaisha",
+          short_name: "الهويشا",
+          description: "لعبة الهويشا التراثية العراقية — نسخة تطبيق تعمل أوفلاين",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#1e0f07",
+          theme_color: "#33190c",
+          lang: "ar",
+          dir: "rtl",
+          categories: ["games", "entertainment"],
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+        const swCode = `
+          const CACHE_NAME = "huwaisha-app-v1";
+          self.addEventListener("install", (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.registration.scope]))
+            );
+          });
+          self.addEventListener("activate", (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+              ).then(() => self.clients.claim())
+            );
+          });
+          self.addEventListener("fetch", (event) => {
+            if (event.request.method !== "GET") return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                if (cached) return cached;
+                return fetch(event.request).then((resp) => {
+                  if (resp && resp.status === 200 && resp.type === "basic") {
+                    const copy = resp.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                  }
+                  return resp;
+                }).catch(() => caches.match(self.registration.scope));
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+        } catch (_) {}
+      }
+
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+      if (!isStandalone && installBannerEl) {
+        if (/android/i.test(navigator.userAgent)) {
+          installHintTextEl.textContent = "من قائمة المتصفح (⋮) اختر: إضافة إلى الشاشة الرئيسية";
+        }
+        installBannerEl.classList.add("visible");
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBannerEl) {
+          installBannerEl.classList.add("visible");
+          installHintTextEl.textContent = "تثبيت كتطبيق مستقل على جهاز الأندرويد";
+        }
+      });
+
+      if (btnInstallAppEl) {
+        btnInstallAppEl.addEventListener("click", async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice.catch(() => {});
+            deferredInstallPrompt = null;
+            installBannerEl.classList.remove("visible");
+          } else if (installHintTextEl) {
+            installHintTextEl.textContent = "افتح قائمة المتصفح (⋮) واضغط «إضافة إلى الشاشة الرئيسية»";
+          }
+        });
+      }
+
+      if (btnDismissInstallEl && installBannerEl) {
+        btnDismissInstallEl.addEventListener("click", () => {
+          installBannerEl.classList.remove("visible");
+        });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        if (installBannerEl) installBannerEl.classList.remove("visible");
+      });
+
+      // Handle Android / browser back button cleanly inside modals or active match
+      window.addEventListener("popstate", () => {
+        const resultModal = document.getElementById("resultModal");
+        const settingsModal = document.getElementById("settingsModal");
+        const howToPlayModal = document.getElementById("howToPlayModal");
+        const developerModal = document.getElementById("developerModal");
+        const gameScreen = document.getElementById("gameScreen");
+
+        if (resultModal && !resultModal.classList.contains("hidden")) {
+          resultModal.classList.add("hidden");
+          resultModal.classList.remove("flex");
+          return;
+        }
+        if (settingsModal && !settingsModal.classList.contains("hidden")) {
+          settingsModal.classList.add("hidden");
+          settingsModal.classList.remove("flex");
+          return;
+        }
+        if (howToPlayModal && !howToPlayModal.classList.contains("hidden")) {
+          howToPlayModal.classList.add("hidden");
+          howToPlayModal.classList.remove("flex");
+          return;
+        }
+        if (developerModal && !developerModal.classList.contains("hidden")) {
+          developerModal.classList.add("hidden");
+          developerModal.classList.remove("flex");
+          return;
+        }
+        if (gameScreen && !gameScreen.classList.contains("hidden")) {
+          showMainMenu();
+        }
+      });
+    })();
+
+  </script>
+</body>
+</html>
